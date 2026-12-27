@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP SSC Class X English Question Paper Generator (2026-27)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather (for authentic exam paper typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .paper-font {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    /* Print-specific styling for crisp exam paper output */
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+      table {
+        border-collapse: collapse;
+      }
+      th, td {
+        border: 1px solid #000 !important;
+      }
+      /* Compact layout to fit 20-mark Slip Test on a single A4 sheet */
+      body.slip-test-print #paperOutput {
+        font-size: 11px !important;
+        line-height: 1.32 !important;
+      }
+      body.slip-test-print #paperOutput h2 {
+        font-size: 14px !important;
+        margin: 0 !important;
+      }
+      body.slip-test-print #paperOutput h3 {
+        font-size: 11.5px !important;
+      }
+      body.slip-test-print #paperOutput .text-sm,
+      body.slip-test-print #paperOutput .text-xs {
+        font-size: 11px !important;
+        line-height: 1.32 !important;
+      }
+      body.slip-test-print #paperOutput .pb-4 {
+        padding-bottom: 6px !important;
+      }
+      body.slip-test-print #paperOutput .mb-6 {
+        margin-bottom: 8px !important;
+      }
+      body.slip-test-print #paperOutput .mb-5 {
+        margin-bottom: 6px !important;
+      }
+      body.slip-test-print #paperOutput .my-5,
+      body.slip-test-print #paperOutput .my-4 {
+        margin-top: 6px !important;
+        margin-bottom: 5px !important;
+      }
+      body.slip-test-print #paperOutput .py-1\.5 {
+        padding-top: 3px !important;
+        padding-bottom: 3px !important;
+      }
+      body.slip-test-print #paperOutput .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 6px !important;
+      }
+      body.slip-test-print #paperOutput .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 3px !important;
+      }
+      body.slip-test-print #paperOutput .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 2px !important;
+      }
+      body.slip-test-print #paperOutput .mt-3 {
+        margin-top: 4px !important;
+      }
+      body.slip-test-print #paperOutput .mt-1 {
+        margin-top: 2px !important;
+      }
+      body.slip-test-print #paperOutput pre {
+        font-size: 10.5px !important;
+        line-height: 1.28 !important;
+        margin-bottom: 4px !important;
+      }
+    }
+    /* Custom scrollbar for preview */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Navigation / Header (Hidden on Print) -->
+  <header class="no-print bg-indigo-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">AP SSC Class X English Question Paper Generator</h1>
+        <p class="text-xs sm:text-sm text-indigo-200">Aligned with 2026–27 Blueprint (13E &amp; 14E) &bull; First Flight &bull; Footprints without Feet &bull; Workbook</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnGenerate" onclick="generatePaper()" class="bg-amber-400 hover:bg-amber-300 text-indigo-950 font-semibold px-4 py-2 rounded-lg text-sm shadow transition cursor-pointer">
+          Generate / Shuffle Paper
+        </button>
+        <button id="btnToggleKey" onclick="toggleAnswerKey()" class="bg-indigo-700 hover:bg-indigo-600 text-white font-medium px-4 py-2 rounded-lg text-sm border border-indigo-500 transition cursor-pointer">
+          Show Answer Key
+        </button>
+        <button onclick="window.print()" class="bg-emerald-500 hover:bg-emerald-400 text-white font-semibold px-4 py-2 rounded-lg text-sm shadow transition cursor-pointer">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left Controls Sidebar (Hidden on Print) -->
+    <aside class="no-print lg:col-span-4 space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">Paper Configuration</h2>
+
+        <!-- Mode Selector -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Select Exam Type</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="mode100" onclick="setMode('100')" class="p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold text-sm text-center transition cursor-pointer">
+              100 Marks<br /><span class="text-xs font-normal text-indigo-700">Full Blueprint (37 Qs)</span>
+            </button>
+            <button id="mode20" onclick="setMode('20')" class="p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-semibold text-sm text-center hover:border-indigo-300 transition cursor-pointer">
+              20 Marks<br /><span class="text-xs font-normal text-slate-500">Slip Test (5+10+5)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 100 Marks Source Option -->
+        <div id="source100Wrap">
+          <label for="paperSource" class="block text-sm font-semibold text-slate-700 mb-1">Question Paper Source</label>
+          <select id="paperSource" onchange="generatePaper()" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="random">Randomised from Full Question Bank</option>
+            <option value="mp1">Official Model Paper – 1 (2026–27)</option>
+            <option value="mp2">Official Model Paper – 2 (2026–27)</option>
+          </select>
+        </div>
+
+        <!-- 20 Marks Slip Test Scope -->
+        <div id="source20Wrap" class="hidden space-y-3">
+          <div>
+            <label for="slipScope" class="block text-sm font-semibold text-slate-700 mb-1">Slip Test Scope</label>
+            <select id="slipScope" onchange="onSlipScopeChange()" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="lesson">Lesson-wise (Select a Unit / Lesson)</option>
+              <option value="whole">On the Whole (Mixed from All Lessons)</option>
+            </select>
+          </div>
+          <div id="lessonSelectWrap">
+            <label for="lessonSelect" class="block text-sm font-semibold text-slate-700 mb-1">Choose Lesson / Unit</label>
+            <select id="lessonSelect" onchange="generatePaper()" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="unit1">Unit 1: A Letter to God</option>
+              <option value="unit2">Unit 2: Nelson Mandela: Long Walk to Freedom</option>
+              <option value="unit3">Unit 3: Two Stories about Flying</option>
+              <option value="unit4">Unit 4: From the Diary of Anne Frank</option>
+              <option value="unit5">Unit 5: Glimpses of India</option>
+              <option value="unit6">Unit 6: Madam Rides the Bus</option>
+              <option value="unit7">Unit 7: The Sermon at Benares</option>
+            </select>
+          </div>
+
+          <!-- Slip Test Question Type Selectors (All Sections) -->
+          <div class="pt-3 border-t border-slate-100 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Slip Test Question Types</h3>
+            <div>
+              <label for="slipSecAType" class="block text-xs font-semibold text-slate-600 mb-1">Section A Type (5 Marks)</label>
+              <select id="slipSecAType" onchange="generatePaper()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="prose">Prose Passage (First Flight)</option>
+                <option value="poem">Poem Comprehension (First Flight)</option>
+                <option value="sr">Supplementary Reader (Footprints without Feet)</option>
+                <option value="study">Study Skills (Table / Data)</option>
+                <option value="jumbled">Jumbled Sentences</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-semibold text-slate-600">Section B Topics (Pick 5 = 10 Marks)</label>
+                <button type="button" onclick="randomizeSlipBTopics()" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">Shuffle 5</button>
+              </div>
+              <div id="slipSecBTopicList" class="grid grid-cols-1 gap-1 max-h-40 overflow-y-auto border border-slate-200 rounded-lg p-2 bg-slate-50 text-xs">
+                <!-- Populated dynamically -->
+              </div>
+              <p id="slipSecBCount" class="text-[11px] text-slate-500 mt-1">Selected: 5 / 5</p>
+            </div>
+            <div>
+              <label for="slipSecCType" class="block text-xs font-semibold text-slate-600 mb-1">Section C Type (5 Marks)</label>
+              <select id="slipSecCType" onchange="generatePaper()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="q35A">Conversation (Q.35 A)</option>
+                <option value="q35B">Diary Entry (Q.35 B)</option>
+                <option value="q36A">Letter Writing (Q.36 A)</option>
+                <option value="q36B">Script for Speech (Q.36 B)</option>
+                <option value="q37A">Description (Q.37 A)</option>
+                <option value="q37B">Information Transfer (Q.37 B)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- School / Header Customization -->
+        <div class="pt-3 border-t border-slate-100 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Header Details (Editable)</h3>
+          <div>
+            <label for="schoolName" class="block text-xs font-medium text-slate-600 mb-1">School / Board Heading</label>
+            <input id="schoolName" type="text" value="S.S.C. PUBLIC EXAMINATIONS – 2026-27" oninput="updateHeaderOnly()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="examSubtitle" class="block text-xs font-medium text-slate-600 mb-1">Exam Title / Paper Label</label>
+            <input id="examSubtitle" type="text" value="THIRD LANGUAGE – ENGLISH (13E & 14E)" oninput="updateHeaderOnly()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="examDate" class="block text-xs font-medium text-slate-600 mb-1">Date (Optional)</label>
+              <input id="examDate" type="text" placeholder="e.g. 15-01-2027" oninput="updateHeaderOnly()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="examTime" class="block text-xs font-medium text-slate-600 mb-1">Time Allowed</label>
+              <input id="examTime" type="text" value="3.15 hours" oninput="updateHeaderOnly()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blueprint Summary Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Active Blueprint Weightage</h2>
+        <div id="blueprintSummary" class="space-y-2 text-sm"></div>
+      </div>
+    </aside>
+
+    <!-- Right Preview Area (Printable Question Paper) -->
+    <section class="lg:col-span-8">
+      <div id="paperOutput" class="print-container paper-font bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 text-slate-900 leading-relaxed">
+        <!-- Dynamically rendered question paper -->
+      </div>
+
+      <!-- Answer Key Area -->
+      <div id="answerKeyOutput" class="hidden print-container page-break bg-white rounded-2xl shadow-md border border-emerald-200 p-6 sm:p-10 mt-6 text-slate-900 leading-relaxed">
+        <!-- Dynamically rendered answer key -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // QUESTION BANK DATA (Derived from uploaded AP SSC PDF & MD Question Pool)
+    // =========================================================================
+
+    const PROSE_PASSAGES = [
+      {
+        unit: "unit1",
+        title: "A Letter to God",
+        text: "Not a leaf remained on the trees. The corn was totally destroyed, the flowers were gone from the plants. Lencho's soul was filled with sadness. When the storm had passed, he stood in the middle of the field and said to his sons that a plague of locusts would have caused less damage. Yet the family still had one hope — help from God.",
+        questions: [
+          { type: "wh", q: "What was the condition of the corn field?", ans: "The corn was totally destroyed; no leaves remained on the trees and the flowers were gone from the plants." },
+          { type: "wh", q: "How did Lencho feel when the storm passed?", ans: "Lencho's soul was filled with sadness and despair." },
+          { type: "mcq", q: "Where did Lencho's family live?", opts: ["A) On a mountain top", "B) In the middle of the valley", "C) Near a river"], ans: "B) In the middle of the valley" },
+          { type: "mcq", q: "What was the single hope of Lencho?", opts: ["A) Help from neighbours", "B) Help from relatives", "C) Help from God"], ans: "C) Help from God" },
+          { type: "mcq", q: "What should Lencho and his family do after the crop was destroyed by the hailstorm?", opts: ["A) Work together and seek support to overcome the problem", "B) Stop farming forever", "C) Leave the village immediately"], ans: "A) Work together and seek support to overcome the problem" }
+        ]
+      },
+      {
+        unit: "unit2",
+        title: "Long Walk to Freedom",
+        text: "Nelson Mandela's inauguration as South Africa's first democratically elected President was a historic moment. A magnificent display of jets, helicopters, and troop carriers roared in perfect formation over the Union Buildings, symbolizing the military's loyalty to democracy. Mandela reflected on how the same forces that once imprisoned him now saluted him. The occasion was further marked by the singing of both national anthems, representing unity between black and white South Africans. Mandela saw the event as the end of a cruel system of racial domination and the beginning of a new era that guaranteed freedom, equality, and rights for all citizens.",
+        questions: [
+          { type: "wh", q: "How did the military display during Mandela's inauguration symbolize the changes taking place in South Africa?", ans: "The fly-past showed that the military, once used to uphold apartheid, now recognized and supported the democratically elected government." },
+          { type: "wh", q: "Why did Mandela consider his inauguration a significant moment in the history of South Africa?", ans: "It marked the end of racial domination and the birth of a democratic, non-racial South Africa guaranteeing freedom and equality for all." },
+          { type: "mcq", q: "What did the military fly-past during the inauguration represent?", opts: ["A) Military power over citizens", "B) Loyalty to democracy and the new government", "C) Celebration of war victories"], ans: "B) Loyalty to democracy and the new government" },
+          { type: "mcq", q: "How was the occasion further marked?", opts: ["A) By the singing of both national anthems", "B) By a magnificent display of jets", "C) By the flyover of troop carriers"], ans: "A) By the singing of both national anthems" },
+          { type: "mcq", q: "The inauguration ceremony symbolized:", opts: ["A) The continuation of racial conflict", "B) The peaceful resolution of a national struggle", "C) The victory of one group over another"], ans: "B) The peaceful resolution of a national struggle" }
+        ]
+      },
+      {
+        unit: "unit3",
+        title: "His First Flight",
+        text: "The young seagull was alone on his ledge. His two brothers and his sister had already flown away the day before. He had been afraid to fly with them. Somehow when he had taken a little run forward to the brink of the ledge and attempted to flap his wings he became afraid. The great expanse of sea stretched down beneath, and it was such a long way down — miles down. He felt certain that his wings would never support him; so he bent his head and ran away back to the little hole under the ledge where he slept at night.",
+        questions: [
+          { type: "wh", q: "Why was the young seagull afraid to fly?", ans: "He felt certain that his wings would never support him over the great expanse of sea stretching miles down beneath." },
+          { type: "wh", q: "What did the young seagull do when he became afraid?", ans: "He bent his head and ran away back to the little hole under the ledge where he slept at night." },
+          { type: "mcq", q: "Who had already flown away the day before?", opts: ["A) His two brothers and his sister", "B) Only his mother", "C) Nobody"], ans: "A) His two brothers and his sister" },
+          { type: "mcq", q: "Where did the young seagull sleep at night?", opts: ["A) On the sea shore", "B) In the little hole under the ledge", "C) On a tree top"], ans: "B) In the little hole under the ledge" },
+          { type: "mcq", q: "What is the best way for a fearful young learner to gain confidence?", opts: ["A) Give up completely", "B) Take small courageous steps with encouragement", "C) Wait forever without trying"], ans: "B) Take small courageous steps with encouragement" }
+        ]
+      },
+      {
+        unit: "unit4",
+        title: "From the Diary of Anne Frank",
+        text: "'Paper has more patience than people.' I thought of this saying on one of those days when I was feeling a little depressed and was sitting at home with my chin in my hands, bored and listless, wondering whether to stay in or go out. I finally stayed where I was, brooding: Yes, paper does have more patience, and since I'm not planning to let anyone else read this stiff-backed notebook grandly referred to as a 'diary', unless I should ever find a real friend, it probably won't make a bit of difference. I want the diary to be my friend, and I'm going to call this friend 'Kitty'.",
+        questions: [
+          { type: "wh", q: "Why did Anne think 'paper has more patience than people'?", ans: "Because she could confide her personal thoughts freely in her diary without being judged or interrupted." },
+          { type: "wh", q: "What name did Anne give to her diary?", ans: "She named her diary 'Kitty'." },
+          { type: "mcq", q: "How was Anne feeling when she remembered the saying?", opts: ["A) Excited and joyful", "B) Depressed, bored and listless", "C) Angry and violent"], ans: "B) Depressed, bored and listless" },
+          { type: "mcq", q: "Why did Anne start writing a diary?", opts: ["A) To become famous", "B) Because she lacked one true friend to confide in", "C) As school punishment"], ans: "B) Because she lacked one true friend to confide in" },
+          { type: "mcq", q: "When someone feels lonely, what is a healthy way to cope?", opts: ["A) Express feelings through writing or talking to a trusted person", "B) Hide all feelings forever", "C) Pick fights with classmates"], ans: "A) Express feelings through writing or talking to a trusted person" }
+        ]
+      },
+      {
+        unit: "unit5",
+        title: "Glimpses of India – Coorg",
+        text: "Coorg, or Kodagu, the smallest district of Karnataka, is home to evergreen rainforests, spices and coffee plantations. Evergreen rainforests cover thirty per cent of this district. During the monsoons, it pours enough to keep many visitors away. The season of joy commences from September and continues till March. The weather is perfect, with some showers thrown in for good measure. The air breathes of invigorating coffee. Coffee estates and colonial bungalows stand tucked under tree canopies in prime corners.",
+        questions: [
+          { type: "wh", q: "What is Coorg famous for?", ans: "Coorg is famous for its evergreen rainforests, spices, and coffee plantations." },
+          { type: "wh", q: "Which months form the best season to visit Coorg?", ans: "From September to March." },
+          { type: "mcq", q: "How much of Coorg is covered by evergreen rainforests?", opts: ["A) Ten per cent", "B) Thirty per cent", "C) Seventy per cent"], ans: "B) Thirty per cent" },
+          { type: "mcq", q: "What is another name for Coorg?", opts: ["A) Kodagu", "B) Mysore", "C) Mangalore"], ans: "A) Kodagu" },
+          { type: "mcq", q: "Which quality makes Coorg attractive to tourists?", opts: ["A) Heavy pollution", "B) Invigorating weather and natural beauty", "C) Dry desert climate"], ans: "B) Invigorating weather and natural beauty" }
+        ]
+      },
+      {
+        unit: "unit6",
+        title: "Madam Rides the Bus",
+        text: "There was a girl named Valliammai who was called Valli for short. She was eight years old and very curious about things. Her favourite pastime was standing in the front doorway of her house, watching what was happening in the street outside. The most fascinating thing of all was the bus that travelled between her village and the nearest town. It passed through her street each hour, once going to the town and once coming back. The sight of the bus, filled each time with a new set of passengers, was a source of unending joy for Valli.",
+        questions: [
+          { type: "wh", q: "What was Valli's favourite pastime?", ans: "Standing in the front doorway of her house, watching what was happening in the street outside." },
+          { type: "wh", q: "What was a source of unending joy for Valli?", ans: "The sight of the bus, filled each time with a new set of passengers." },
+          { type: "mcq", q: "How old was Valli?", opts: ["A) Six years old", "B) Eight years old", "C) Twelve years old"], ans: "B) Eight years old" },
+          { type: "mcq", q: "How often did the bus pass through Valli's street?", opts: ["A) Once a day", "B) Each hour", "C) Twice a week"], ans: "B) Each hour" },
+          { type: "mcq", q: "What character trait of Valli is highlighted in the passage?", opts: ["A) Laziness", "B) Curiosity and keen observation", "C) Dishonesty"], ans: "B) Curiosity and keen observation" }
+        ]
+      },
+      {
+        unit: "unit7",
+        title: "The Sermon at Benares",
+        text: "Kisa Gotami became weary and hopeless, and sat down at the wayside watching the lights of the city, as they flickered up and were extinguished again. At last the darkness of the night reigned everywhere. And she considered the fate of men, that their lives flicker up and are extinguished again. And she thought to herself, 'How selfish am I in my grief! Death is common to all; yet in this valley of desolation there is a path that leads him to immortality who has surrendered all selfishness.'",
+        questions: [
+          { type: "wh", q: "What did Kisa Gotami watch while sitting at the wayside?", ans: "She watched the lights of the city as they flickered up and were extinguished again." },
+          { type: "wh", q: "What realization did Kisa Gotami come to?", ans: "She realized that death is common to all and that she was being selfish in her grief." },
+          { type: "mcq", q: "What happened to the lights of the city?", opts: ["A) They stayed bright forever", "B) They flickered up and were extinguished again", "C) They turned red"], ans: "B) They flickered up and were extinguished again" },
+          { type: "mcq", q: "What does the phrase 'valley of desolation' mean?", opts: ["A) A happy picnic spot", "B) A place or state filled with deep sorrow", "C) A fertile valley"], ans: "B) A place or state filled with deep sorrow" },
+          { type: "mcq", q: "How can one find peace according to the passage?", opts: ["A) By surrendering selfishness and accepting mortality", "B) By weeping continuously", "C) By blaming others"], ans: "A) By surrendering selfishness and accepting mortality" }
+        ]
+      }
+    ];
+
+    const POEMS = [
+      {
+        title: "The Ball Poem",
+        lines: "What is the boy now, who has lost his ball,\nWhat, what is he to do? I saw it go\nMerrily bouncing, down the street, and then\nMerrily over — there it is in the water!\nNo use to say 'O there are other balls':\nAn ultimate shaking grief fixes the boy\nAs he stands rigid, trembling, staring down\nAll his young days into the harbour where\nHis ball went. I would not intrude on him;\nA dime, another ball, is worthless.",
+        questions: [
+          { type: "wh", q: "Why does the speaker say that giving the boy another ball would be worthless?", ans: "Another ball cannot replace the boy's personal memories and experience of loss; he must learn that loss is part of life." },
+          { type: "wh", q: "What does the loss of the ball teach the boy about life?", ans: "It teaches him to accept loss, develop responsibility, and understand that material things can be lost." },
+          { type: "mcq", q: "Where did the boy's ball finally go?", opts: ["A) Into a garden", "B) Into the harbour water", "C) Into a playground"], ans: "B) Into the harbour water" },
+          { type: "mcq", q: "The boy loses his ball and feels sad. What is the most effective way for him to deal with this situation?", opts: ["A) Keep crying forever", "B) Learn from the loss and move forward", "C) Stop playing completely"], ans: "B) Learn from the loss and move forward" },
+          { type: "mcq", q: "What conflict does the boy face in the poem?", opts: ["A) A conflict with a friend", "B) A conflict with his parents", "C) An emotional conflict caused by loss"], ans: "C) An emotional conflict caused by loss" }
+        ]
+      },
+      {
+        title: "A Tiger in the Zoo",
+        lines: "He should be snarling around houses\nAt the jungle's edge,\nBaring his white fangs, his claws,\nTerrorising the village!\nBut he's locked in a concrete cell,\nHis strength behind bars,\nStalking the length of his cage,\nIgnoring visitors.",
+        questions: [
+          { type: "wh", q: "Who is 'he' in the stanza?", ans: "The tiger." },
+          { type: "wh", q: "Where should he be snarling?", ans: "Around houses at the jungle's edge." },
+          { type: "mcq", q: "How did he terrorise the villagers?", opts: ["A) With his fangs and claws", "B) With his bright eyes", "C) With his roar"], ans: "A) With his fangs and claws" },
+          { type: "mcq", q: "If you were the zookeeper, how would you help the tiger while keeping people safe?", opts: ["A) Keep the cage open all the time", "B) Ignore the tiger", "C) Provide a large, safe enclosure and care for it while protecting villagers"], ans: "C) Provide a large, safe enclosure and care for it while protecting villagers" },
+          { type: "mcq", q: "What is the best way to resolve the conflict between protecting people and caring for the tiger?", opts: ["A) Harm the tiger", "B) Release it into the village", "C) Create a protected wildlife area where the tiger lives safely away from people"], ans: "C) Create a protected wildlife area where the tiger lives safely away from people" }
+        ]
+      }
+    ];
+
+    const SR_PASSAGES = [
+      {
+        title: "The Midnight Visitor",
+        text: "Fowler was eager to meet Ausable, a secret agent, expecting him to be like the spies he had read about in stories. However, he was disappointed when he found Ausable to be a fat man with an American accent living in a small room on the top floor of a gloomy French hotel. Ausable noticed Fowler's disappointment and explained it humorously. Instead of exciting adventures, mysterious messages, and danger, Fowler had spent a dull evening with him.",
+        questions: [
+          { q: "Why did Fowler want to meet Ausable?", opts: ["A) He wanted to learn French", "B) He was a writer interested in secret agents", "C) He wanted to stay in the hotel"], ans: "B) He was a writer interested in secret agents" },
+          { q: "How did Ausable differ from Fowler's image of a secret agent?", opts: ["A) He was tall and handsome", "B) He was fat and ordinary-looking", "C) He was young and athletic"], ans: "B) He was fat and ordinary-looking" },
+          { q: "Where was Ausable's room located?", opts: ["A) On the third floor", "B) On the fifth floor", "C) On the sixth and top floor"], ans: "C) On the sixth and top floor" },
+          { q: "What kind of evening had Fowler spent with Ausable?", opts: ["A) An adventurous evening full of danger", "B) A dull evening", "C) An evening at a royal palace"], ans: "B) A dull evening" },
+          { q: "What is the best way for Fowler to resolve the conflict between expectation and reality?", opts: ["A) Ignore Ausable completely", "B) Judge Ausable only by his appearance", "C) Observe Ausable's actions before forming an opinion"], ans: "C) Observe Ausable's actions before forming an opinion" }
+        ]
+      },
+      {
+        title: "A Triumph of Surgery",
+        text: "The poor lady almost swooned. She was sure he would pine and die if he did not see her every day. But I took a firm line. Tricki was very ill and this was the only way to save him. In fact, I thought it best to take him without delay and, followed by Mrs. Pumphrey's wailings, I marched out to the car carrying the little dog wrapped in a blanket.",
+        questions: [
+          { q: "Why did the poor lady almost swoon?", opts: ["A) She saw Tricki falling ill", "B) She feared Tricki would die", "C) She lost her car"], ans: "B) She feared Tricki would die" },
+          { q: "Who was the poor lady mentioned in the passage?", opts: ["A) Mrs. Pumphrey", "B) A nurse", "C) A neighbour"], ans: "A) Mrs. Pumphrey" },
+          { q: "Why did the narrator take Tricki away?", opts: ["A) To sell him", "B) To train him", "C) To save his life"], ans: "C) To save his life" },
+          { q: "How was Tricki carried to the car?", opts: ["A) In a basket", "B) Wrapped in a blanket", "C) On a leash"], ans: "B) Wrapped in a blanket" },
+          { q: "If Mrs. Pumphrey and the doctor had different opinions, what is the best way to resolve the conflict?", opts: ["A) Quarrel until one agrees", "B) Ignore each other's views", "C) Discuss calmly and decide what is best for Tricki"], ans: "C) Discuss calmly and decide what is best for Tricki" }
+        ]
+      }
+    ];
+
+    const STUDY_SKILLS = [
+      {
+        title: "G.S.T. Rates of Some Countries",
+        headers: ["S.No.", "Country", "Rate of GST"],
+        rows: [
+          ["1", "Australia", "10%"],
+          ["2", "France", "19.6%"],
+          ["3", "Canada", "5%"],
+          ["4", "Germany", "19%"],
+          ["5", "Japan", "5%"]
+        ],
+        questions: [
+          { q: "What is the table about?", ans: "GST rates of five countries." },
+          { q: "How many countries are shown in the table?", ans: "Five countries." },
+          { q: "The rate of GST in Canada is: a) 5%   b) 10%   c) 19%", ans: "a) 5%" },
+          { q: "Which country has the highest rate of GST? a) Canada   b) France   c) Germany", ans: "b) France" },
+          { q: "Which is the correct statement? a) India is shown in the table.   b) The rate of GST of Germany is greater than that of Japan.   c) France and Germany have the same rate of GST.", ans: "b) The rate of GST of Germany is greater than that of Japan." }
+        ]
+      },
+      {
+        title: "Countries Indiscriminately Using Plastic (Mismanaged Plastic Waste)",
+        headers: ["S.No.", "Country", "Percentage"],
+        rows: [
+          ["1", "India", "22.7%"],
+          ["2", "Indonesia", "10.1%"],
+          ["3", "Philippines", "5.9%"],
+          ["4", "Vietnam", "5.6%"],
+          ["5", "China", "5.5%"],
+          ["6", "Thailand", "3.2%"],
+          ["7", "Brazil", "2.8%"],
+          ["8", "Egypt", "2.6%"],
+          ["9", "Malaysia", "2.1%"],
+          ["10", "Bangladesh", "1.8%"]
+        ],
+        questions: [
+          { q: "Which country is at the top of the list?", ans: "India (22.7%)." },
+          { q: "What is the percentage of plastic waste mismanaged by Indonesia?", ans: "10.1%." },
+          { q: "Which country stands third in the list? a) Philippines   b) Vietnam   c) China", ans: "a) Philippines" },
+          { q: "Which country ranks seventh in the list? a) Thailand   b) Brazil   c) Egypt", ans: "b) Brazil" },
+          { q: "Choose the correct statement: a) India has the lowest percentage.   b) Bangladesh has more than Malaysia.   c) Thailand has a higher percentage than Brazil.", ans: "c) Thailand has a higher percentage than Brazil." }
+        ]
+      }
+    ];
+
+    const JUMBLED_STORIES = [
+      {
+        passage: "Once, a poor woodcutter lived near a river. Every day, he cut wood and sold it in the market. One day, his axe slipped from his hand and fell into the deep water. Suddenly, a river spirit appeared and offered to help him. The spirit first showed him a golden axe, then a silver axe, but the woodcutter honestly rejected both. Finally, the spirit brought out his old iron axe, and the woodcutter happily claimed it. Impressed by his honesty, the spirit rewarded him with all three axes.",
+        sentences: [
+          "a) The spirit rewarded the woodcutter with the golden and silver axes as well.",
+          "b) One day, the woodcutter's axe fell into the river while he was working.",
+          "c) A river spirit appeared and offered to help him find his axe.",
+          "d) The woodcutter honestly rejected the golden and silver axes shown by the spirit.",
+          "e) Finally, the spirit brought out the iron axe, and the woodcutter happily identified it as his own."
+        ],
+        ans: "b → c → d → e → a"
+      },
+      {
+        passage: "Yemen Spider-Man was a young man from Yemen who became famous for his extraordinary parkour skills. He amazed people by climbing buildings and performing daring stunts on rooftops. His videos gained attention on social media and inspired many young people. Sadly, he lost his life while attempting a risky stunt. Though his life ended tragically, his courage and passion continue to be remembered by many.",
+        sentences: [
+          "a) Sadly, he lost his life while attempting a risky stunt.",
+          "b) Though his life ended tragically, his courage and passion continue to be remembered by many.",
+          "c) His videos gained attention on social media and inspired many young people.",
+          "d) Yemen Spider-Man was a young man from Yemen who became famous for his extraordinary parkour skills.",
+          "e) He amazed people by climbing buildings and performing daring stunts on rooftops."
+        ],
+        ans: "d → e → c → a → b"
+      }
+    ];
+
+    const GRAMMAR_POOL = {
+      q18: [
+        { q: "Combine the following sentences using 'which':\nI often go to Mumbai. Mumbai is the commercial capital of India.", ans: "I often go to Mumbai, which is the commercial capital of India." },
+        { q: "Combine the following sentences using 'who':\nHari Krishna is an English teacher. He connects students with educators from different countries.", ans: "Hari Krishna is an English teacher who connects students with educators from different countries." },
+        { q: "Combine the following sentences using 'who':\nMy mother is going to host a TV show on cooking. She cooks very well.", ans: "My mother, who cooks very well, is going to host a TV show on cooking." },
+        { q: "Combine the following sentences using 'whose':\nLencho prayed to God. His eyes see into our minds.", ans: "Lencho prayed to God, whose eyes see into our minds." }
+      ],
+      q19: [
+        { q: "Change into Passive Voice:\nThe army generals saluted Mandela.", ans: "Mandela was saluted by the army generals." },
+        { q: "Change into Passive Voice:\nThe teacher explained the lesson clearly to the students.", ans: "The lesson was explained clearly to the students by the teacher." }
+      ],
+      q20: [
+        { q: "Change into Reported Speech:\nKisa Gotami said, \"I understand the truth of life now.\"", ans: "Kisa Gotami said that she understood the truth of life then." },
+        { q: "Change into Reported Speech:\nRavi said, \"I will finish my homework today.\"", ans: "Ravi said that he would finish his homework that day." }
+      ],
+      q21: [
+        { q: "i) Seagull is afraid ______ flying over the sea. (of, with, for)\nii) The best time to visit Coorg is ______ September to March. (at, to, from)", ans: "i) of   ii) from" },
+        { q: "i) I will agree ______ your proposal. (with, to, into)\nii) It was a spectacular arrival ______ South African Jets. (of, in, into)", ans: "i) to   ii) of" }
+      ],
+      q22: [
+        { q: "Neither of the students were (a) able to solve the problems, although each of them have (b) prepared thoroughly and had practised regularly. The teacher, along with his assistants, explain (c) the solution in detail so that the class understand (d) the concept clearly.", ans: "a) was   b) had   c) explains   d) understands" },
+        { q: "My friend and I goes (a) to the library every Saturday morning. We reads (b) story books and newspapers there. The librarian always guides us kindly because he have (c) a lot of patience. We returns (d) the books on time.", ans: "a) go   b) read   c) has   d) return" }
+      ],
+      q23: [
+        { q: "Mandela became ______ first Black President of South Africa after ______ long struggle against apartheid.", ans: "the; a" },
+        { q: "i) She bought a pencil and ______ eraser from the shop.\nii) We visited a museum during ______ holidays.", ans: "i) an   ii) the" }
+      ],
+      q24: [
+        { q: "i) He played for hours with a selection of toys.\nii) When I was 5 years old, I followed my brother all over the place.", ans: "i) He would/used to play for hours with a selection of toys.\nii) When I was 5 years old, I used to/would follow my brother all over the place." },
+        { q: "i) When I was a child, I played cricket every evening.\nii) Every summer, my grandfather told us interesting stories.", ans: "i) When I was a child, I used to/would play cricket every evening.\nii) Every summer, my grandfather would/used to tell us interesting stories." }
+      ],
+      q25: [
+        { q: "i) Renuka visited a museum. It is known for its ancient artifacts.\nii) The young girl looked at the night sky. The sky was full of stars.", ans: "i) Renuka visited a museum known for its ancient artifacts.\nii) The young girl looked at the star-filled night sky." },
+        { q: "i) She entered a room. The room was lit softly.\nii) He visited a garden. The garden was maintained meticulously.", ans: "i) She entered a softly lit room.\nii) He visited a meticulously maintained garden." }
+      ],
+      q26: [
+        { q: "It's raining heavily outside. Advise your father to take an umbrella.", ans: "You should take an umbrella because it is raining heavily." },
+        { q: "Navya throws plastic wrappers on the school playground after eating snacks. Advise her not to do it.", ans: "Navya, you should not throw plastic wrappers on the playground; put them in a dustbin." }
+      ],
+      q27: [
+        { q: "Box: [ sorrow, unavoidable, went around, deeply affected, suffering, happiness ]\nKisa Gotami, <u>overwhelmed</u> (a) with grief, went from house to house in search of medicine. The Buddha, seeing her <u>misery</u> (b), advised her to bring a mustard seed from a house untouched by death. She <u>wandered</u> (c) through the village, but every family had suffered loss. At last, she realised that life is brief and death is <u>inevitable</u> (d).", ans: "a) deeply affected   b) suffering   c) went around   d) unavoidable" },
+        { q: "Box: [ despair, creature, taught, morality, started, sunrise ]\nAll through the night, Lencho thought only of his one hope: the help of God, whose eyes as he had been <u>instructed</u> (a), see everything, even what is deep in one's <u>conscience</u> (b). The following Sunday, at <u>daybreak</u> (c), he <u>began</u> (d) to write a letter to God.", ans: "a) taught   b) morality   c) sunrise   d) started" }
+      ],
+      q28: [
+        { q: "Lencho, a farmer, had <u>full</u> (a) confidence in God. He believed that the rain would bring him a <u>good</u> (b) harvest. But soon, a violent storm <u>destroyed</u> (c) his crops completely. Despite his loss, he remained <u>hopeful</u> (d) and wrote a letter to God asking for help.", ans: "a) empty   b) bad   c) created/built   d) hopeless" },
+        { q: "It was <u>impossible</u> (a) for him to <u>gather</u> (b) <u>together</u> (c) the hundred pesos, so he was <u>able</u> (d) to send the farmer only a little more than half.", ans: "a) possible   b) scatter   c) apart   d) unable" }
+      ],
+      q29: [
+        { q: "The young seagull felt the power of his wings and the joy of ______ (a) (freedom, freely, free). He soared ______ (b) (high, highly, higher) above the sea.", ans: "a) freedom   b) high" },
+        { q: "I have seen men stand up to attack and tolerate without breaking, showing a ______ (a) (strong/strongly/strength) and resilience that defies the ______ (b) (imagine/imaginative/imagination).", ans: "a) strength   b) imagination" }
+      ],
+      q30: [
+        { q: "i) It was ______possible (im, in) for him to gather together the hundred pesos.\nii) The lady must prepare sandwiches on the occasion of her daughter's engage______ (ment, ing).", ans: "i) impossible   ii) engagement" },
+        { q: "i) Teachers are the most unpredict______ (eble, able).\nii) I knew the oppres______ (sor, or) must be liberated.", ans: "i) unpredictable   ii) oppressor" }
+      ],
+      q31: [
+        { q: "i) domination, inagaration, apartheid, formation\nii) amiable, initimatly, day break, decision", ans: "i) inauguration   ii) intimately" },
+        { q: "i) locust, plague, sorrowfull, hungry\nii) expresión, suddenly, strong, resemble", ans: "i) sorrowful   ii) expression" }
+      ],
+      q32: [
+        { q: "<b>derisively</b> /adverb/ de·ri·sive·ly \\ di-'rI-siv-le \\ Definition: 1. in a manner expressing contempt or ridicule 2. mockingly or scornfully. Synonyms: mockingly, scornfully. Antonyms: respectfully, kindly.\ni) What part of speech is the word 'derisively'?\nii) What is the meaning of the word 'derisively'?", ans: "i) Adverb   ii) In a manner expressing contempt or ridicule / mockingly." },
+        { q: "<b>in-divisible</b> /ˌɪndɪˈvɪzəbl/ (adj) that cannot be divided into separate parts. opp: divisible → in-divisibility (noun), in-divisibly (adv).\ni) What is the opposite of 'indivisible'?\nii) What is the noun form of 'indivisible'?", ans: "i) divisible   ii) indivisibility" }
+      ],
+      q33: [
+        { q: "i) Phrasal verb: <i>plunge in</i>\nii) Idiomatic expression: <i>for ages</i>", ans: "Sample: i) She plunged in and finished her speech. ii) I haven't seen my cousin for ages." },
+        { q: "i) Phrasal verb: <i>put out</i>\nii) Idiomatic expression: <i>caught my eye</i>", ans: "Sample: i) The firemen put out the fire. ii) The painting caught my eye." }
+      ],
+      q34: [
+        { q: "Match Part-A with Part-B:\nPart-A: i) plunge in  ii) fly high  iii) calm down  iv) hand in\nPart-B: a) submit an assignment  b) go straight to the topic  c) be successful  d) make / remain quiet", ans: "i–b, ii–c, iii–d, iv–a" },
+        { q: "Match Part-A with Part-B:\nPart-A: i) hand in  ii) break down  iii) check in  iv) walk away\nPart-B: a) leave a situation  b) register arrival  c) fail to function  d) submit something", ans: "i–d, ii–c, iii–b, iv–a" }
+      ]
+    };
+
+    const CREATIVE_POOL = {
+      q35A: [
+        { unit: "unit1", q: "Lencho was handed the letter from God by the postman. Lencho became angry when he counted only 70 pesos. Imagine he went to the postmaster to complain about the missing money. Write a possible conversation between the Postmaster and Lencho.", ans: "Conversation showing Lencho complaining about missing 30 pesos and the postmaster patiently explaining how the staff contributed." },
+        { unit: "unit7", q: "Kisa Gotami became weary and hopeless watching the city lights flicker and extinguish. Imagine you were there and witnessed her grief. Write a conversation between you and Kisa Gotami comforting and counselling her.", ans: "Empathetic dialogue explaining that death is universal and guiding her towards the Buddha's teaching." }
+      ],
+      q35B: [
+        { unit: "unit4", q: "Anne's friend Sanne helped Anne write a poem on 'A Chatterbox'. Mr. Keesing was impressed and took the joke lightly. Imagine you are Sanne and write a diary entry on what happened in Mr. Keesing's class.", ans: "Diary entry in first person covering date, Sanne's help with the verse, Mr. Keesing's reaction, and classroom relief." },
+        { unit: "unit1", q: "In 'A Letter to God', the postmaster was touched by Lencho's innocent faith and decided to collect money. Imagine you are the postmaster and write a diary entry describing how you supported Lencho.", ans: "Diary entry expressing admiration for Lencho's faith, staff collection, and feeling of contentment." }
+      ],
+      q36A: [
+        { q: "You recently attended a marriage ceremony and noticed a large quantity of food was wasted. Write a letter to the Editor of a local newspaper expressing your concern and suggesting measures to donate surplus food to the needy.", ans: "Formal Letter to Editor: problem of wastage, guest count planning, smaller portions, donation drives." },
+        { q: "You have noticed that many hotels and roadside eateries in your town are selling adulterated and unhygienic food. Write a letter to the Food Inspector requesting immediate inspection and strict action.", ans: "Formal Letter to Food Inspector: mention public health risk, request sampling/inspection and strict enforcement." }
+      ],
+      q36B: [
+        { q: "'Anger Management' helps bring overwhelming emotions to a calm mind. Prepare a script for a speech highlighting the ill effects of anger and ways to manage it.", ans: "Speech: greeting, definition, effects on health/relationships, calming techniques (breathing, pausing), conclusion." },
+        { q: "Nowadays, cybercrime is increasing rapidly among students. As the School Pupil Leader, prepare a speech creating awareness about cybercrime and measures to stay safe online.", ans: "Speech: online fraud, OTP safety, strong passwords, privacy settings, reporting cyberbullying." }
+      ],
+      q37A: [
+        { q: "In 'Bholi', Sulekha rejected the greedy bridegroom and assured her father she would serve them as a teacher. Describe the feelings of Bholi's teacher on witnessing Bholi's confident, daring decision.", ans: "Description capturing pride, satisfaction of an artist completing a masterpiece, transformation of Bholi into Sulekha." },
+        { q: "In 'The Thief's Story', Anil gave the poorly cooked meal to a stray dog but still kept Hari Singh and taught him to read and write. Describe Anil's feelings reflecting both his disappointment and kind-hearted nature.", ans: "Description balancing Anil's mild disappointment with his trust, compassion, and willingness to reform Hari Singh." }
+      ],
+      q37B: [
+        { q: "Study the following data on 'India's Imports from Five Countries' and write a meaningful paragraph (Information Transfer):\n• China (Electronics): 35%\n• U.S.A. (Machinery): 25%\n• Saudi Arabia (Crude Oil): 15%\n• U.A.E. (Petroleum): 15%\n• Australia (Coal): 10%", ans: "Paragraph stating China has the highest share (35%), Australia the lowest (10%), Saudi Arabia & U.A.E. equal (15%), and U.S.A. second (25%)." }
+      ]
+    };
+
+    // =========================================================================
+    // STATE & UI HELPERS
+    // =========================================================================
+    let currentMode = '100';
+    let showKey = false;
+
+    // Exact model paper headings for Section B
+    const GRAMMAR_HEADINGS = {
+      q18: "Combine the following sentences using relative pronouns (who / which / whose / whom).",
+      q19: "Change the following sentence into Passive Voice.",
+      q20: "Change the following sentence into Reported Speech.",
+      q21: "Fill in the blanks with suitable prepositions given in brackets.",
+      q22: "Edit the following passage by correcting the underlined parts.",
+      q23: "Fill in the blanks with suitable articles.",
+      q24: "Change the following into repeated action in the past using 'would / used to'.",
+      q25: "Rewrite the sentences into a single sentence using Noun-modifiers.",
+      q26: "Give a suitable advice for the situation given below.",
+      q27: "Read the paragraph and write the synonyms of the underlined words from the box.",
+      q28: "Read the paragraph and write the antonyms of the underlined words.",
+      q29: "Fill in the blanks with the right form of words given in the brackets.",
+      q30: "Complete the words with correct prefixes and suffixes given in the brackets.",
+      q31: "Find the wrongly spelt word and write the correct spelling.",
+      q32: "Read the following dictionary entry and answer the questions.",
+      q33: "Use the following expressions in sentences of your own.",
+      q34: "Match the following."
+    };
+
+    const SLIP_B_DEFAULT_KEYS = ['q18', 'q19', 'q20', 'q21', 'q23'];
+    const SLIP_B_ALLOWED_KEYS = ['q18', 'q19', 'q20', 'q21', 'q23', 'q24', 'q25', 'q26', 'q29', 'q30', 'q31', 'q32', 'q33', 'q34'];
+    let slipBSelectedKeys = [...SLIP_B_DEFAULT_KEYS];
+    let slipState = { secA: null, secB: [], secC: null };
+
+    const CREATIVE_LABELS = {
+      q35A: "Conversation",
+      q35B: "Diary Entry",
+      q36A: "Letter Writing",
+      q36B: "Script for Speech",
+      q37A: "Description",
+      q37B: "Information Transfer"
+    };
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function initSlipBTopicCheckboxes() {
+      const container = document.getElementById('slipSecBTopicList');
+      if (!container) return;
+      container.innerHTML = SLIP_B_ALLOWED_KEYS.map(k => {
+        const checked = slipBSelectedKeys.includes(k) ? 'checked' : '';
+        return `
+          <label class="flex items-start gap-2 cursor-pointer hover:bg-indigo-50 p-1 rounded">
+            <input type="checkbox" value="${k}" ${checked} onchange="onSlipBTopicToggle(this)" class="mt-0.5 accent-indigo-600" />
+            <span class="leading-tight">${GRAMMAR_HEADINGS[k]}</span>
+          </label>
+        `;
+      }).join('');
+      const countEl = document.getElementById('slipSecBCount');
+      if (countEl) countEl.textContent = `Selected: ${slipBSelectedKeys.length} / 5`;
+    }
+
+    function onSlipBTopicToggle(checkbox) {
+      const val = checkbox.value;
+      if (checkbox.checked) {
+        if (slipBSelectedKeys.length >= 5) {
+          checkbox.checked = false;
+          return;
+        }
+        slipBSelectedKeys.push(val);
+      } else {
+        if (slipBSelectedKeys.length <= 1) {
+          checkbox.checked = true;
+          return;
+        }
+        slipBSelectedKeys = slipBSelectedKeys.filter(k => k !== val);
+      }
+      document.getElementById('slipSecBCount').textContent = `Selected: ${slipBSelectedKeys.length} / 5`;
+      generatePaper();
+    }
+
+    function randomizeSlipBTopics() {
+      slipBSelectedKeys = [...SLIP_B_ALLOWED_KEYS].sort(() => 0.5 - Math.random()).slice(0, 5);
+      initSlipBTopicCheckboxes();
+      generatePaper();
+    }
+
+    function shuffleSlipSection(section) {
+      const scope = document.getElementById('slipScope').value;
+      const unit = document.getElementById('lessonSelect').value;
+      if (section === 'A') {
+        slipState.secA = buildSlipSecA(scope, unit);
+      } else if (section === 'B') {
+        slipState.secB = slipBSelectedKeys.map(k => ({ key: k, ...pickRandom(GRAMMAR_POOL[k]) }));
+      } else if (section === 'C') {
+        slipState.secC = buildSlipSecC(scope, unit);
+      }
+      render20MarksSlipTest();
+    }
+
+    function shuffleSingleSlipB(index) {
+      const key = slipState.secB[index].key;
+      const pool = GRAMMAR_POOL[key];
+      let next = pickRandom(pool);
+      if (pool.length > 1) {
+        let tries = 0;
+        while (next.q === slipState.secB[index].q && tries < 5) {
+          next = pickRandom(pool);
+          tries++;
+        }
+      }
+      slipState.secB[index] = { key, ...next };
+      render20MarksSlipTest();
+    }
+
+    function buildSlipSecA(scope, unit) {
+      const type = document.getElementById('slipSecAType').value;
+      if (type === 'prose') {
+        const item = scope === 'lesson'
+          ? (PROSE_PASSAGES.find(p => p.unit === unit) || pickRandom(PROSE_PASSAGES))
+          : pickRandom(PROSE_PASSAGES);
+        return { type, data: item };
+      } else if (type === 'poem') {
+        return { type, data: pickRandom(POEMS) };
+      } else if (type === 'sr') {
+        return { type, data: pickRandom(SR_PASSAGES) };
+      } else if (type === 'study') {
+        return { type, data: pickRandom(STUDY_SKILLS) };
+      } else {
+        return { type, data: pickRandom(JUMBLED_STORIES) };
+      }
+    }
+
+    function buildSlipSecC(scope, unit) {
+      const type = document.getElementById('slipSecCType').value;
+      const pool = CREATIVE_POOL[type] || CREATIVE_POOL.q35A;
+      let item = null;
+      if (scope === 'lesson') {
+        item = pool.find(c => c.unit === unit);
+      }
+      return { type, data: item || pickRandom(pool) };
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const btn100 = document.getElementById('mode100');
+      const btn20 = document.getElementById('mode20');
+      const s100 = document.getElementById('source100Wrap');
+      const s20 = document.getElementById('source20Wrap');
+      const timeInput = document.getElementById('examTime');
+      const titleInput = document.getElementById('examSubtitle');
+
+      if (mode === '100') {
+        document.body.classList.remove('slip-test-print');
+        btn100.className = "p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold text-sm text-center transition cursor-pointer";
+        btn20.className = "p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-semibold text-sm text-center hover:border-indigo-300 transition cursor-pointer";
+        s100.classList.remove('hidden');
+        s20.classList.add('hidden');
+        timeInput.value = "3.15 hours";
+        titleInput.value = "THIRD LANGUAGE – ENGLISH (13E & 14E)";
+      } else {
+        document.body.classList.add('slip-test-print');
+        btn20.className = "p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold text-sm text-center transition cursor-pointer";
+        btn100.className = "p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-semibold text-sm text-center hover:border-indigo-300 transition cursor-pointer";
+        s20.classList.remove('hidden');
+        s100.classList.add('hidden');
+        timeInput.value = "45 minutes";
+        titleInput.value = "SLIP TEST – ENGLISH (CLASS X)";
+      }
+      renderBlueprintSummary();
+      generatePaper();
+    }
+
+    function onSlipScopeChange() {
+      const scope = document.getElementById('slipScope').value;
+      document.getElementById('lessonSelectWrap').classList.toggle('hidden', scope !== 'lesson');
+      generatePaper();
+    }
+
+    function toggleAnswerKey() {
+      showKey = !showKey;
+      const keyEl = document.getElementById('answerKeyOutput');
+      const btn = document.getElementById('btnToggleKey');
+      keyEl.classList.toggle('hidden', !showKey);
+      btn.textContent = showKey ? "Hide Answer Key" : "Show Answer Key";
+    }
+
+    function updateHeaderOnly() {
+      const schoolEl = document.getElementById('hdrSchool');
+      const subEl = document.getElementById('hdrSub');
+      const timeEl = document.getElementById('hdrTime');
+      const dateEl = document.getElementById('hdrDate');
+      if (schoolEl) schoolEl.textContent = document.getElementById('schoolName').value || "S.S.C. PUBLIC EXAMINATIONS – 2026-27";
+      if (subEl) subEl.textContent = document.getElementById('examSubtitle').value || "THIRD LANGUAGE – ENGLISH";
+      if (timeEl) timeEl.textContent = document.getElementById('examTime').value || "";
+      if (dateEl) {
+        const d = document.getElementById('examDate').value;
+        dateEl.textContent = d ? `Date: ${d}` : "";
+      }
+    }
+
+    function renderBlueprintSummary() {
+      const el = document.getElementById('blueprintSummary');
+      if (currentMode === '100') {
+        el.innerHTML = `
+          <div class="flex justify-between py-1 border-b border-slate-100"><span>Section A: Reading Comp.</span><span class="font-bold">30 M</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span>Section B: Grammar &amp; Vocab.</span><span class="font-bold">40 M</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span>Section C: Creative Expr.</span><span class="font-bold">30 M</span></div>
+          <div class="flex justify-between pt-2 text-indigo-900 font-bold"><span>Total (37 Questions)</span><span>100 M</span></div>
+          <p class="text-xs text-slate-500 pt-2">Awareness 65% &bull; Sensitivity 15% &bull; Creativity 20%<br/>Internal Choice: Q.35, Q.36, Q.37</p>
+        `;
+      } else {
+        el.innerHTML = `
+          <div class="flex justify-between py-1 border-b border-slate-100"><span>Section A: Reading Comp.</span><span class="font-bold">5 M</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span>Section B: Grammar &amp; Vocab.</span><span class="font-bold">10 M</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span>Section C: Creative Expr.</span><span class="font-bold">5 M</span></div>
+          <div class="flex justify-between pt-2 text-indigo-900 font-bold"><span>Total (Slip Test)</span><span>20 M</span></div>
+          <p class="text-xs text-slate-500 pt-2">Available both lesson-wise and as a full-syllabus mixed test.</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // PAPER GENERATION LOGIC
+    // =========================================================================
+    function generatePaper() {
+      if (currentMode === '100') {
+        generate100MarksPaper();
+      } else {
+        generate20MarksSlipTest();
+      }
+    }
+
+    function generate100MarksPaper() {
+      const source = document.getElementById('paperSource').value;
+      const idx = source === 'mp1' ? 0 : source === 'mp2' ? 1 : -1;
+
+      const prose = idx >= 0 ? PROSE_PASSAGES[idx === 0 ? 1 : 0] : pickRandom(PROSE_PASSAGES);
+      const poem = idx >= 0 ? POEMS[idx] : pickRandom(POEMS);
+      const sr = idx >= 0 ? SR_PASSAGES[idx] : pickRandom(SR_PASSAGES);
+      const study = idx >= 0 ? STUDY_SKILLS[idx] : pickRandom(STUDY_SKILLS);
+      const jumbled = idx >= 0 ? JUMBLED_STORIES[idx] : pickRandom(JUMBLED_STORIES);
+
+      const gPick = (key) => idx >= 0 ? GRAMMAR_POOL[key][idx] : pickRandom(GRAMMAR_POOL[key]);
+      const g18 = gPick('q18'), g19 = gPick('q19'), g20 = gPick('q20'), g21 = gPick('q21');
+      const g22 = gPick('q22'), g23 = gPick('q23'), g24 = gPick('q24'), g25 = gPick('q25');
+      const g26 = gPick('q26'), g27 = gPick('q27'), g28 = gPick('q28'), g29 = gPick('q29');
+      const g30 = gPick('q30'), g31 = gPick('q31'), g32 = gPick('q32'), g33 = gPick('q33'), g34 = gPick('q34');
+
+      const c35A = idx >= 0 ? CREATIVE_POOL.q35A[idx] : pickRandom(CREATIVE_POOL.q35A);
+      const c35B = idx >= 0 ? CREATIVE_POOL.q35B[idx] : pickRandom(CREATIVE_POOL.q35B);
+      const c36A = idx >= 0 ? CREATIVE_POOL.q36A[idx] : pickRandom(CREATIVE_POOL.q36A);
+      const c36B = idx >= 0 ? CREATIVE_POOL.q36B[idx] : pickRandom(CREATIVE_POOL.q36B);
+      const c37A = idx >= 0 ? CREATIVE_POOL.q37A[idx] : pickRandom(CREATIVE_POOL.q37A);
+      const c37B = CREATIVE_POOL.q37B[0];
+
+      const school = document.getElementById('schoolName').value || "S.S.C. PUBLIC EXAMINATIONS – 2026-27";
+      const sub = document.getElementById('examSubtitle').value || "THIRD LANGUAGE – ENGLISH (13E & 14E)";
+      const time = document.getElementById('examTime').value || "3.15 hours";
+      const dateStr = document.getElementById('examDate').value;
+
+      document.getElementById('paperOutput').innerHTML = `
+        <div class="text-center border-b-2 border-slate-900 pb-4 mb-5">
+          <h2 id="hdrSchool" class="text-lg sm:text-xl font-bold uppercase tracking-wide">${school}</h2>
+          <p id="hdrSub" class="text-sm sm:text-base font-semibold mt-1">${sub}</p>
+          <div class="flex justify-between items-center text-xs sm:text-sm font-semibold mt-3">
+            <span>Time: <span id="hdrTime">${time}</span></span>
+            <span id="hdrDate">${dateStr ? 'Date: ' + dateStr : ''}</span>
+            <span>Max. Marks: 100</span>
+          </div>
+        </div>
+
+        <div class="text-xs sm:text-sm mb-6 bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <p class="font-bold mb-1">Instructions:</p>
+          <ol class="list-decimal list-inside space-y-0.5">
+            <li>This question paper has 37 questions in three sections (A, B and C).</li>
+            <li>Answer all the questions on a separate answer book supplied to you.</li>
+            <li>15 minutes are allotted exclusively for reading the question paper and 3 hours for writing.</li>
+            <li>Answer all questions of Section – B (Grammar &amp; Vocabulary) in the same order at one place.</li>
+          </ol>
+        </div>
+
+        <!-- SECTION A -->
+        <h3 class="text-center font-bold text-base uppercase tracking-wider border-y border-slate-800 py-1.5 my-5">Section – A : Reading Comprehension (30 Marks)</h3>
+
+        <div class="mb-6">
+          <div class="flex justify-between font-bold text-sm mb-2">
+            <span>(Questions 1–5): Read the following passage carefully.</span>
+            <span>5 &times; 2 = 10 M</span>
+          </div>
+          <p class="text-sm text-justify mb-2">${prose.text} <span class="italic font-semibold">(${prose.title})</span></p>
+          <p class="text-sm font-semibold mb-1">Now, answer the following questions.</p>
+          <ol class="space-y-2 text-sm">
+            ${prose.questions.map((item, i) => `
+              <li>
+                <span class="font-semibold">${i + 1}.</span> ${item.q}
+                ${item.opts ? `<div class="pl-5 mt-1 grid grid-cols-1 gap-0.5">${item.opts.map(o => `<span>${o}</span>`).join('')}</div>` : ''}
+              </li>
+            `).join('')}
+          </ol>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex justify-between font-bold text-sm mb-2">
+            <span>(Questions 6–10): Read the following stanza carefully.</span>
+            <span>5 &times; 1 = 5 M</span>
+          </div>
+          <pre class="paper-font text-sm whitespace-pre-wrap pl-4 border-l-2 border-slate-300 mb-2">${poem.lines}</pre>
+          <p class="text-sm text-right italic font-semibold mb-2">(${poem.title})</p>
+          <p class="text-sm font-semibold mb-1">Now, answer the following questions.</p>
+          <ol class="space-y-2 text-sm">
+            ${poem.questions.map((item, i) => `
+              <li>
+                <span class="font-semibold">${i + 6}.</span> ${item.q}
+                ${item.opts ? `<div class="pl-5 mt-1 grid grid-cols-1 gap-0.5">${item.opts.map(o => `<span>${o}</span>`).join('')}</div>` : ''}
+              </li>
+            `).join('')}
+          </ol>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex justify-between font-bold text-sm mb-2">
+            <span>(Questions 11–15): Read the following passage carefully.</span>
+            <span>5 &times; 1 = 5 M</span>
+          </div>
+          <p class="text-sm text-justify mb-2">${sr.text} <span class="italic font-semibold">(${sr.title})</span></p>
+          <p class="text-sm font-semibold mb-1">Choose the appropriate answer from the options given :</p>
+          <ol class="space-y-2 text-sm">
+            ${sr.questions.map((item, i) => `
+              <li>
+                <span class="font-semibold">${i + 11}.</span> ${item.q}
+                <div class="pl-5 mt-1 grid grid-cols-1 gap-0.5">${item.opts.map(o => `<span>${o}</span>`).join('')}</div>
+              </li>
+            `).join('')}
+          </ol>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex justify-between font-bold text-sm mb-2">
+            <span>(Question 16): Study the following table carefully.</span>
+            <span>5 &times; 1 = 5 M</span>
+          </div>
+          <p class="text-sm font-semibold text-center mb-2">${study.title}</p>
+          <div class="overflow-x-auto mb-3">
+            <table class="w-full max-w-md mx-auto text-sm border border-slate-400">
+              <thead class="bg-slate-100">
+                <tr>${study.headers.map(h => `<th class="border border-slate-400 px-3 py-1 text-left">${h}</th>`).join('')}</tr>
+              </thead>
+              <tbody>
+                ${study.rows.map(r => `<tr>${r.map(c => `<td class="border border-slate-400 px-3 py-1">${c}</td>`).join('')}</tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm font-semibold mb-1">Now, answer the following questions.</p>
+          <ol class="space-y-1.5 text-sm">
+            ${study.questions.map((item, i) => `<li><span class="font-semibold">${['i)', 'ii)', 'iii)', 'iv)', 'v)'][i]}</span> ${item.q}</li>`).join('')}
+          </ol>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex justify-between font-bold text-sm mb-2">
+            <span>(Question 17): Read the following passage carefully.</span>
+            <span>5 &times; 1 = 5 M</span>
+          </div>
+          <p class="text-sm text-justify mb-2">${jumbled.passage}</p>
+          <p class="text-sm font-semibold mb-1">Now, arrange the following jumbled sentences into a meaningful order.</p>
+          <ul class="space-y-1 text-sm pl-2">
+            ${jumbled.sentences.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- SECTION B -->
+        <h3 class="text-center font-bold text-base uppercase tracking-wider border-y border-slate-800 py-1.5 my-6">Section – B : Grammar &amp; Vocabulary (40 Marks)</h3>
+        <p class="text-xs sm:text-sm italic mb-4">Note: Answer all the questions of Section – B in the same order at one place in your answer book.</p>
+
+        <div class="space-y-4 text-sm">
+          <div><div class="flex justify-between font-semibold"><span>18. ${GRAMMAR_HEADINGS.q18}</span><span>2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g18.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>19. ${GRAMMAR_HEADINGS.q19}</span><span>2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g19.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>20. ${GRAMMAR_HEADINGS.q20}</span><span>2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g20.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>21. ${GRAMMAR_HEADINGS.q21}</span><span>2 &times; 1 = 2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g21.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>22. ${GRAMMAR_HEADINGS.q22}</span><span>4 &times; 1 = 4 M</span></div><p class="pl-4 mt-1">${g22.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>23. ${GRAMMAR_HEADINGS.q23}</span><span>2 &times; 1 = 2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g23.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>24. ${GRAMMAR_HEADINGS.q24}</span><span>2 &times; 1 = 2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g24.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>25. ${GRAMMAR_HEADINGS.q25}</span><span>2 &times; 1 = 2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g25.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>26. ${GRAMMAR_HEADINGS.q26}</span><span>2 M</span></div><p class="pl-4 mt-1">${g26.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>27. ${GRAMMAR_HEADINGS.q27}</span><span>4 &times; 1 = 4 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g27.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>28. ${GRAMMAR_HEADINGS.q28}</span><span>4 &times; 1 = 4 M</span></div><p class="pl-4 mt-1">${g28.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>29. ${GRAMMAR_HEADINGS.q29}</span><span>2 &times; 1 = 2 M</span></div><p class="pl-4 mt-1">${g29.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>30. ${GRAMMAR_HEADINGS.q30}</span><span>2 &times; 1 = 2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g30.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>31. ${GRAMMAR_HEADINGS.q31}</span><span>2 &times; 1 = 2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g31.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>32. ${GRAMMAR_HEADINGS.q32}</span><span>2 &times; 1 = 2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g32.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>33. ${GRAMMAR_HEADINGS.q33}</span><span>2 &times; 1 = 2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g33.q}</p></div>
+          <div><div class="flex justify-between font-semibold"><span>34. ${GRAMMAR_HEADINGS.q34}</span><span>4 &times; &frac12; = 2 M</span></div><p class="whitespace-pre-line pl-4 mt-1">${g34.q}</p></div>
+        </div>
+
+        <!-- SECTION C -->
+        <h3 class="text-center font-bold text-base uppercase tracking-wider border-y border-slate-800 py-1.5 my-6">Section – C : Creative Expression (30 Marks)</h3>
+
+        <div class="space-y-5 text-sm">
+          <div>
+            <div class="flex justify-between font-semibold"><span>35. A) ${CREATIVE_LABELS.q35A}</span><span>10 M</span></div>
+            <p class="pl-4 mt-1">${c35A.q}</p>
+            <p class="text-center font-bold my-2">(OR)</p>
+            <div class="font-semibold"><span>B) ${CREATIVE_LABELS.q35B}</span></div>
+            <p class="pl-4 mt-1">${c35B.q}</p>
+          </div>
+          <div>
+            <div class="flex justify-between font-semibold"><span>36. A) ${CREATIVE_LABELS.q36A}</span><span>10 M</span></div>
+            <p class="pl-4 mt-1">${c36A.q}</p>
+            <p class="text-center font-bold my-2">(OR)</p>
+            <div class="font-semibold"><span>B) ${CREATIVE_LABELS.q36B}</span></div>
+            <p class="pl-4 mt-1">${c36B.q}</p>
+          </div>
+          <div>
+            <div class="flex justify-between font-semibold"><span>37. A) ${CREATIVE_LABELS.q37A}</span><span>10 M</span></div>
+            <p class="pl-4 mt-1">${c37A.q}</p>
+            <p class="text-center font-bold my-2">(OR)</p>
+            <div class="font-semibold"><span>B) ${CREATIVE_LABELS.q37B}</span></div>
+            <p class="whitespace-pre-line pl-4 mt-1">${c37B.q}</p>
+          </div>
+        </div>
+      `;
+
+      // Populate Answer Key
+      document.getElementById('answerKeyOutput').innerHTML = `
+        <h3 class="text-lg font-bold text-emerald-900 border-b border-emerald-200 pb-2 mb-4">Answer Key &amp; Evaluation Guidelines (100 Marks)</h3>
+        <div class="text-sm space-y-2">
+          <p class="font-bold text-slate-800">Section A (30 M):</p>
+          <p><strong>Q.1–5:</strong> ${prose.questions.map((q, i) => `${i + 1}. ${q.ans}`).join(' | ')}</p>
+          <p><strong>Q.6–10:</strong> ${poem.questions.map((q, i) => `${i + 6}. ${q.ans}`).join(' | ')}</p>
+          <p><strong>Q.11–15:</strong> ${sr.questions.map((q, i) => `${i + 11}. ${q.ans}`).join(' | ')}</p>
+          <p><strong>Q.16:</strong> ${study.questions.map((q, i) => `${['i)', 'ii)', 'iii)', 'iv)', 'v)'][i]} ${q.ans}`).join(' | ')}</p>
+          <p><strong>Q.17:</strong> ${jumbled.ans}</p>
+          <p class="font-bold text-slate-800 pt-2">Section B (40 M):</p>
+          <p><strong>18.</strong> ${g18.ans} &nbsp;|&nbsp; <strong>19.</strong> ${g19.ans} &nbsp;|&nbsp; <strong>20.</strong> ${g20.ans}</p>
+          <p><strong>21.</strong> ${g21.ans} &nbsp;|&nbsp; <strong>22.</strong> ${g22.ans} &nbsp;|&nbsp; <strong>23.</strong> ${g23.ans}</p>
+          <p><strong>24.</strong> ${g24.ans}</p>
+          <p><strong>25.</strong> ${g25.ans}</p>
+          <p><strong>26.</strong> ${g26.ans} &nbsp;|&nbsp; <strong>27.</strong> ${g27.ans}</p>
+          <p><strong>28.</strong> ${g28.ans} &nbsp;|&nbsp; <strong>29.</strong> ${g29.ans} &nbsp;|&nbsp; <strong>30.</strong> ${g30.ans}</p>
+          <p><strong>31.</strong> ${g31.ans} &nbsp;|&nbsp; <strong>32.</strong> ${g32.ans} &nbsp;|&nbsp; <strong>33.</strong> ${g33.ans} &nbsp;|&nbsp; <strong>34.</strong> ${g34.ans}</p>
+          <p class="font-bold text-slate-800 pt-2">Section C (30 M – Key Points):</p>
+          <p><strong>35A:</strong> ${c35A.ans} <strong>35B:</strong> ${c35B.ans}</p>
+          <p><strong>36A:</strong> ${c36A.ans} <strong>36B:</strong> ${c36B.ans}</p>
+          <p><strong>37A:</strong> ${c37A.ans} <strong>37B:</strong> ${c37B.ans}</p>
+        </div>
+      `;
+    }
+
+    function generate20MarksSlipTest() {
+      const scope = document.getElementById('slipScope').value;
+      const unit = document.getElementById('lessonSelect').value;
+
+      slipState.secA = buildSlipSecA(scope, unit);
+      slipState.secB = slipBSelectedKeys.map(k => ({ key: k, ...pickRandom(GRAMMAR_POOL[k]) }));
+      slipState.secC = buildSlipSecC(scope, unit);
+
+      render20MarksSlipTest();
+    }
+
+    function render20MarksSlipTest() {
+      const scope = document.getElementById('slipScope').value;
+      const unit = document.getElementById('lessonSelect').value;
+      const lessonObj = PROSE_PASSAGES.find(p => p.unit === unit);
+      const scopeLabel = scope === 'lesson' && lessonObj ? lessonObj.title : "Whole Syllabus (Mixed)";
+
+      const school = document.getElementById('schoolName').value || "S.S.C. CLASS X – SLIP TEST";
+      const sub = document.getElementById('examSubtitle').value || "THIRD LANGUAGE – ENGLISH";
+      const time = document.getElementById('examTime').value || "45 minutes";
+      const dateStr = document.getElementById('examDate').value;
+
+      const secA = slipState.secA;
+      let secAHtml = '';
+      let secAAns = '';
+
+      if (secA.type === 'prose' || secA.type === 'sr') {
+        secAHtml = `
+          <div class="flex justify-between font-bold text-sm mb-2">
+            <span>Read the following passage carefully and answer the questions.</span>
+            <span>5 &times; 1 = 5 M</span>
+          </div>
+          <p class="text-sm text-justify mb-2">${secA.data.text} <span class="italic font-semibold">(${secA.data.title})</span></p>
+          <ol class="space-y-2 text-sm">
+            ${secA.data.questions.map((item, i) => `
+              <li>
+                <span class="font-semibold">${i + 1}.</span> ${item.q}
+                ${item.opts ? `<div class="pl-5 mt-1 grid grid-cols-1 gap-0.5">${item.opts.map(o => `<span>${o}</span>`).join('')}</div>` : ''}
+              </li>
+            `).join('')}
+          </ol>
+        `;
+        secAAns = secA.data.questions.map((q, i) => `${i + 1}. ${q.ans}`).join(' | ');
+      } else if (secA.type === 'poem') {
+        secAHtml = `
+          <div class="flex justify-between font-bold text-sm mb-2">
+            <span>Read the following stanza carefully and answer the questions.</span>
+            <span>5 &times; 1 = 5 M</span>
+          </div>
+          <pre class="paper-font text-sm whitespace-pre-wrap pl-4 border-l-2 border-slate-300 mb-2">${secA.data.lines}</pre>
+          <p class="text-sm text-right italic font-semibold mb-2">(${secA.data.title})</p>
+          <ol class="space-y-2 text-sm">
+            ${secA.data.questions.map((item, i) => `
+              <li>
+                <span class="font-semibold">${i + 1}.</span> ${item.q}
+                ${item.opts ? `<div class="pl-5 mt-1 grid grid-cols-1 gap-0.5">${item.opts.map(o => `<span>${o}</span>`).join('')}</div>` : ''}
+              </li>
+            `).join('')}
+          </ol>
+        `;
+        secAAns = secA.data.questions.map((q, i) => `${i + 1}. ${q.ans}`).join(' | ');
+      } else if (secA.type === 'study') {
+        secAHtml = `
+          <div class="flex justify-between font-bold text-sm mb-2">
+            <span>Study the following table carefully and answer the questions.</span>
+            <span>5 &times; 1 = 5 M</span>
+          </div>
+          <p class="text-sm font-semibold text-center mb-2">${secA.data.title}</p>
+          <div class="overflow-x-auto mb-3">
+            <table class="w-full max-w-md mx-auto text-sm border border-slate-400">
+              <thead class="bg-slate-100">
+                <tr>${secA.data.headers.map(h => `<th class="border border-slate-400 px-3 py-1 text-left">${h}</th>`).join('')}</tr>
+              </thead>
+              <tbody>
+                ${secA.data.rows.map(r => `<tr>${r.map(c => `<td class="border border-slate-400 px-3 py-1">${c}</td>`).join('')}</tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <ol class="space-y-1.5 text-sm">
+            ${secA.data.questions.map((item, i) => `<li><span class="font-semibold">${['i)', 'ii)', 'iii)', 'iv)', 'v)'][i]}</span> ${item.q}</li>`).join('')}
+          </ol>
+        `;
+        secAAns = secA.data.questions.map((q, i) => `${['i)', 'ii)', 'iii)', 'iv)', 'v)'][i]} ${q.ans}`).join(' | ');
+      } else {
+        secAHtml = `
+          <div class="flex justify-between font-bold text-sm mb-2">
+            <span>Read the following passage and arrange the jumbled sentences in order.</span>
+            <span>5 M</span>
+          </div>
+          <p class="text-sm text-justify mb-2">${secA.data.passage}</p>
+          <p class="text-sm font-semibold mb-1">Arrange the following sentences into a meaningful order:</p>
+          <ul class="space-y-1 text-sm pl-2">
+            ${secA.data.sentences.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        `;
+        secAAns = secA.data.ans;
+      }
+
+      document.getElementById('paperOutput').innerHTML = `
+        <div class="text-center border-b-2 border-slate-900 pb-4 mb-5">
+          <h2 id="hdrSchool" class="text-lg sm:text-xl font-bold uppercase tracking-wide">${school}</h2>
+          <p id="hdrSub" class="text-sm sm:text-base font-semibold mt-1">${sub} &bull; ${scopeLabel}</p>
+          <div class="flex justify-between items-center text-xs sm:text-sm font-semibold mt-3">
+            <span>Time: <span id="hdrTime">${time}</span></span>
+            <span id="hdrDate">${dateStr ? 'Date: ' + dateStr : ''}</span>
+            <span>Max. Marks: 20</span>
+          </div>
+        </div>
+
+        <!-- SECTION A: 5 MARKS -->
+        <div class="flex items-center justify-between border-y border-slate-800 py-1.5 my-4">
+          <span class="w-16 no-print"></span>
+          <h3 class="text-center font-bold text-sm uppercase tracking-wider">Section – A : Reading Comprehension (5 Marks)</h3>
+          <button onclick="shuffleSlipSection('A')" class="no-print text-xs font-sans bg-slate-100 hover:bg-indigo-100 text-indigo-800 border border-slate-300 px-2.5 py-1 rounded-md font-semibold cursor-pointer">Shuffle A</button>
+        </div>
+        <div class="mb-6">${secAHtml}</div>
+
+        <!-- SECTION B: 10 MARKS -->
+        <div class="flex items-center justify-between border-y border-slate-800 py-1.5 my-5">
+          <span class="w-16 no-print"></span>
+          <h3 class="text-center font-bold text-sm uppercase tracking-wider">Section – B : Grammar &amp; Vocabulary (10 Marks)</h3>
+          <button onclick="shuffleSlipSection('B')" class="no-print text-xs font-sans bg-slate-100 hover:bg-indigo-100 text-indigo-800 border border-slate-300 px-2.5 py-1 rounded-md font-semibold cursor-pointer">Shuffle B</button>
+        </div>
+        <div class="space-y-4 text-sm mb-6">
+          ${slipState.secB.map((g, i) => `
+            <div>
+              <div class="flex justify-between items-start gap-2 font-semibold">
+                <span>${i + 6}. ${GRAMMAR_HEADINGS[g.key]}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button onclick="shuffleSingleSlipB(${i})" class="no-print text-[11px] font-sans bg-slate-100 hover:bg-amber-100 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded cursor-pointer" title="Shuffle this question">↻</button>
+                  <span>2 M</span>
+                </div>
+              </div>
+              <p class="whitespace-pre-line pl-4 mt-1">${g.q}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- SECTION C: 5 MARKS -->
+        <div class="flex items-center justify-between border-y border-slate-800 py-1.5 my-5">
+          <span class="w-16 no-print"></span>
+          <h3 class="text-center font-bold text-sm uppercase tracking-wider">Section – C : Creative Expression (5 Marks)</h3>
+          <button onclick="shuffleSlipSection('C')" class="no-print text-xs font-sans bg-slate-100 hover:bg-indigo-100 text-indigo-800 border border-slate-300 px-2.5 py-1 rounded-md font-semibold cursor-pointer">Shuffle C</button>
+        </div>
+        <div class="text-sm">
+          <div class="flex justify-between font-semibold mb-1">
+            <span>11. ${CREATIVE_LABELS[slipState.secC.type] || 'Creative Writing'}</span>
+            <span>5 M</span>
+          </div>
+          <p class="whitespace-pre-line pl-4">${slipState.secC.data.q}</p>
+        </div>
+      `;
+
+      document.getElementById('answerKeyOutput').innerHTML = `
+        <h3 class="text-lg font-bold text-emerald-900 border-b border-emerald-200 pb-2 mb-4">Slip Test Answer Key (20 Marks)</h3>
+        <div class="text-sm space-y-2">
+          <p><strong>Section A (5 M):</strong> ${secAAns}</p>
+          <p><strong>Section B (10 M):</strong></p>
+          <ul class="list-disc list-inside space-y-1">
+            ${slipState.secB.map((g, i) => `<li><strong>Q.${i + 6}:</strong> ${g.ans}</li>`).join('')}
+          </ul>
+          <p><strong>Section C (5 M – Key Points):</strong> ${slipState.secC.data.ans}</p>
+        </div>
+      `;
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initSlipBTopicCheckboxes();
+      renderBlueprintSummary();
+      generatePaper();
+    });
+  </script>
+</body>
+</html>
