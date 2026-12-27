@@ -578,7 +578,8 @@
         { q: "In 'The Thief's Story', Anil gave the poorly cooked meal to a stray dog but still kept Hari Singh and taught him to read and write. Describe Anil's feelings reflecting both his disappointment and kind-hearted nature.", ans: "Description balancing Anil's mild disappointment with his trust, compassion, and willingness to reform Hari Singh." }
       ],
       q37B: [
-        { q: "Study the following data on 'India's Imports from Five Countries' and write a meaningful paragraph (Information Transfer):\n• China (Electronics): 35%\n• U.S.A. (Machinery): 25%\n• Saudi Arabia (Crude Oil): 15%\n• U.A.E. (Petroleum): 15%\n• Australia (Coal): 10%", ans: "Paragraph stating China has the highest share (35%), Australia the lowest (10%), Saudi Arabia & U.A.E. equal (15%), and U.S.A. second (25%)." }
+        { q: "Study the following data on 'India's Imports from Five Countries' and write a meaningful paragraph (Information Transfer):\n• China (Electronics): 35%\n• U.S.A. (Machinery): 25%\n• Saudi Arabia (Crude Oil): 15%\n• U.A.E. (Petroleum): 15%\n• Australia (Coal): 10%", ans: "Paragraph stating China has the highest share (35%), Australia the lowest (10%), Saudi Arabia & U.A.E. equal (15%), and U.S.A. second (25%)." },
+        { q: "Study the following data on 'No. of Students Going for Part-Time Jobs' and write a meaningful paragraph (Information Transfer):\n• Baby sitting: 8\n• Fast food: 14\n• Delivery: 12\n• Lawn Maintenance: 10\n• Grocery Store: 13\n• Tutoring: 9", ans: "Paragraph comparing the six job categories: Fast food has the highest number of students (14), Baby sitting has the lowest (8), followed closely by Tutoring (9) and Lawn Maintenance (10)." }
       ]
     };
 
@@ -835,7 +836,7 @@
       const c36A = idx >= 0 ? CREATIVE_POOL.q36A[idx] : pickRandom(CREATIVE_POOL.q36A);
       const c36B = idx >= 0 ? CREATIVE_POOL.q36B[idx] : pickRandom(CREATIVE_POOL.q36B);
       const c37A = idx >= 0 ? CREATIVE_POOL.q37A[idx] : pickRandom(CREATIVE_POOL.q37A);
-      const c37B = CREATIVE_POOL.q37B[0];
+      const c37B = idx >= 0 ? CREATIVE_POOL.q37B[idx] : pickRandom(CREATIVE_POOL.q37B);
 
       const school = document.getElementById('schoolName').value || "S.S.C. PUBLIC EXAMINATIONS – 2026-27";
       const sub = document.getElementById('examSubtitle').value || "THIRD LANGUAGE – ENGLISH (13E & 14E)";
