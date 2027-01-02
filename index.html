@@ -579,7 +579,9 @@
       ],
       q37B: [
         { q: "Study the following data on 'India's Imports from Five Countries' and write a meaningful paragraph (Information Transfer):\n• China (Electronics): 35%\n• U.S.A. (Machinery): 25%\n• Saudi Arabia (Crude Oil): 15%\n• U.A.E. (Petroleum): 15%\n• Australia (Coal): 10%", ans: "Paragraph stating China has the highest share (35%), Australia the lowest (10%), Saudi Arabia & U.A.E. equal (15%), and U.S.A. second (25%)." },
-        { q: "Study the following data on 'No. of Students Going for Part-Time Jobs' and write a meaningful paragraph (Information Transfer):\n• Baby sitting: 8\n• Fast food: 14\n• Delivery: 12\n• Lawn Maintenance: 10\n• Grocery Store: 13\n• Tutoring: 9", ans: "Paragraph comparing the six job categories: Fast food has the highest number of students (14), Baby sitting has the lowest (8), followed closely by Tutoring (9) and Lawn Maintenance (10)." }
+        { q: "Study the following data on 'No. of Students Going for Part-Time Jobs' and write a meaningful paragraph (Information Transfer):\n• Baby sitting: 8\n• Fast food: 14\n• Delivery: 12\n• Lawn Maintenance: 10\n• Grocery Store: 13\n• Tutoring: 9", ans: "Paragraph comparing the six job categories: Fast food has the highest number of students (14), Baby sitting has the lowest (8), followed closely by Tutoring (9) and Lawn Maintenance (10)." },
+        { q: "Study the following table on 'G.S.T. Rates of Some Countries' and write a meaningful paragraph (Information Transfer):\n• Australia: 10%\n• France: 19.6%\n• Canada: 5%\n• Germany: 19%\n• Japan: 5%", ans: "Paragraph noting France has the highest GST rate (19.6%), followed closely by Germany (19%), while Canada and Japan share the lowest rate (5%), and Australia is at 10%." },
+        { q: "Study the following table on 'Top Countries in Mismanaged Plastic Waste' and write a meaningful paragraph (Information Transfer):\n• India: 22.7%\n• Indonesia: 10.1%\n• Philippines: 5.9%\n• Vietnam: 5.6%\n• China: 5.5%\n• Thailand: 3.2%\n• Brazil: 2.8%\n• Egypt: 2.6%\n• Malaysia: 2.1%\n• Bangladesh: 1.8%", ans: "Paragraph comparing the ten countries: India accounts for the highest share (22.7%), more than double Indonesia (10.1%), while Bangladesh has the lowest percentage (1.8%) among the listed nations." }
       ]
     };
 
@@ -588,8 +590,8 @@
     // =========================================================================
     let currentMode = '100';
     let showKey = false;
+    let lastQ37BIndex = -1;
 
-    // Exact model paper headings for Section B
     const GRAMMAR_HEADINGS = {
       q18: "Combine the following sentences using relative pronouns (who / which / whose / whom).",
       q19: "Change the following sentence into Passive Voice.",
@@ -836,7 +838,17 @@
       const c36A = idx >= 0 ? CREATIVE_POOL.q36A[idx] : pickRandom(CREATIVE_POOL.q36A);
       const c36B = idx >= 0 ? CREATIVE_POOL.q36B[idx] : pickRandom(CREATIVE_POOL.q36B);
       const c37A = idx >= 0 ? CREATIVE_POOL.q37A[idx] : pickRandom(CREATIVE_POOL.q37A);
-      const c37B = idx >= 0 ? CREATIVE_POOL.q37B[idx] : pickRandom(CREATIVE_POOL.q37B);
+      let c37B;
+      if (idx >= 0) {
+        c37B = CREATIVE_POOL.q37B[idx];
+      } else {
+        let nextIdx = Math.floor(Math.random() * CREATIVE_POOL.q37B.length);
+        if (CREATIVE_POOL.q37B.length > 1 && nextIdx === lastQ37BIndex) {
+          nextIdx = (nextIdx + 1) % CREATIVE_POOL.q37B.length;
+        }
+        lastQ37BIndex = nextIdx;
+        c37B = CREATIVE_POOL.q37B[nextIdx];
+      }
 
       const school = document.getElementById('schoolName').value || "S.S.C. PUBLIC EXAMINATIONS – 2026-27";
       const sub = document.getElementById('examSubtitle').value || "THIRD LANGUAGE – ENGLISH (13E & 14E)";
